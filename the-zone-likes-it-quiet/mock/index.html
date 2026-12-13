@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191d20">
+  <title>The Zone Likes It Quiet</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>The Zone Likes It Quiet</h1>
+    <div class="top-actions">
+      <label class="sr-only" for="lighting">Illuminazione della vedetta</label>
+      <select id="lighting">
+        <option value="tramonto">Luce · Tramonto</option>
+        <option value="alba">Luce · Alba nebbiosa</option>
+        <option value="temporale">Luce · Prima del temporale</option>
+      </select>
+      <button id="audio" aria-pressed="false">Audio spento</button>
+      <label class="sr-only" for="scenario">Scenario del mock</label>
+      <select id="scenario">
+        <option value="start">Anteprima · Inizio</option>
+        <option value="advanced">Anteprima · Avamposto cresciuto</option>
+      </select>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="stores" aria-label="Salute e risorse dell’avamposto">
+      <div class="health">
+        <div><label for="health">Salute</label><strong id="health-value">—</strong></div>
+        <meter id="health" min="0" max="100"></meter>
+      </div>
+      <h2>Cassa dell’avamposto</h2>
+      <div class="stock-head stock-grid" aria-hidden="true">
+        <span>Risorsa</span><span>Scorte</span><span>Al secondo</span>
+      </div>
+      <div id="stock" aria-label="Scorte e variazioni"></div>
+      <p class="stock-warning" id="stock-warning" hidden>Scorte di cibo finite. La salute si recupera più lentamente.</p>
+    </aside>
+    <section class="work" aria-label="Gestione">
+      <nav id="tabs" aria-label="Viste di gioco">
+        <button data-tab="actions" aria-current="page">Azioni</button>
+        <button data-tab="equipment" hidden>Equipaggiamento</button>
+        <button data-tab="people" hidden>Persone</button>
+      </nav>
+      <div id="view"><p>Sto aprendo il diario…</p></div>
+      <p id="connect" role="status" hidden></p>
+    </section>
+    <aside class="right" aria-label="Vedetta e diario">
+      <figure>
+        <div class="scene" id="scene">
+          <img id="lookout" src="/assets/lookout-tramonto.png" alt="Vedetta in legno sopra la foschia di una valle boscosa">
+          <div class="garden" id="garden" hidden></div>
+          <div class="housing" id="housing" hidden></div>
+        </div>
+        <figcaption id="caption">Vedetta</figcaption>
+      </figure>
+      <section class="journal" aria-labelledby="journal-title">
+        <h2 id="journal-title">Diario</h2>
+        <ol id="log" class="log"></ol>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>
